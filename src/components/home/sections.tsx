@@ -11,10 +11,10 @@ import { Parallax, Reveal, RevealWords, TiltCard } from "../motion";
 
 /* ---------- Jenis acara ---------- */
 const EVENTS = [
-  { title: "Pernikahan", desc: "Akad & resepsi, profil mempelai, love story", img: "/images/wedding-1.webp", ready: true },
-  { title: "Ulang Tahun", desc: "Tema pesta, dress code, countdown", img: "/images/birthday-1.png", ready: false },
-  { title: "Meet Keluarga", desc: "Arisan, halalbihalal, reuni keluarga", img: "/images/family-1.webp", ready: false },
-  { title: "Meet Bisnis", desc: "Agenda, pembicara, contact person", img: "/images/business-1.webp", ready: false },
+  { title: "Pernikahan", desc: "Islami, Jawa, modern, mewah, rustic + koleksi elegan", img: "/images/wedding-1.webp", key: "wedding", count: 8 },
+  { title: "Ulang Tahun", desc: "Balon, dino, angkasa, putri, safari, bawah laut", img: "/images/birthday-1.png", key: "birthday", count: 6 },
+  { title: "Meet Keluarga", desc: "Hangat, klasik mewah, batik, emas", img: "/images/family-1.webp", key: "family", count: 5 },
+  { title: "Meet Bisnis", desc: "Profesional, rapi, dan berkelas", img: "/images/business-1.webp", key: "business", count: 4 },
 ];
 
 export function EventsSection() {
@@ -25,6 +25,7 @@ export function EventsSection() {
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {EVENTS.map((e, i) => (
             <Reveal key={e.title} delay={i * 0.1}>
+              <Link href={`/template?kategori=${e.key}`} className="block">
               <TiltCard className="group h-[420px] overflow-hidden rounded-3xl">
                 {e.img ? (
                   <Image src={e.img} alt={e.title} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
@@ -36,13 +37,14 @@ export function EventsSection() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white" style={{ transform: "translateZ(40px)" }}>
-                  <span className={`mb-3 inline-block rounded-full px-2.5 py-1 text-[11px] font-medium ${e.ready ? "bg-white text-ink" : "bg-white/15 text-white backdrop-blur"}`}>
-                    {e.ready ? "Tersedia" : "Segera hadir"}
+                  <span className="mb-3 inline-block rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-ink">
+                    {e.count} template · Lihat contoh →
                   </span>
                   <h3 className="font-serif text-3xl">{e.title}</h3>
                   <p className="mt-1 text-sm text-white/75">{e.desc}</p>
                 </div>
               </TiltCard>
+              </Link>
             </Reveal>
           ))}
         </div>

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useDialog } from "@/components/dialog";
 import { createClient } from "@/lib/supabase/client";
 import { friendlyError, storageUrl } from "@/lib/utils";
 import type { ManagerProps } from "./manager";
@@ -22,6 +23,7 @@ async function compress(file: File): Promise<Blob> {
 export function PhotosTab({ invitation, pkg, photos }: ManagerProps) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
+  const dialog = useDialog();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -70,7 +72,7 @@ export function PhotosTab({ invitation, pkg, photos }: ManagerProps) {
   }
 
   async function remove(id: string, path: string) {
-    if (!confirm("Hapus foto ini?")) return;
+    if (!(await dialog.confirm({ title: "Hapus foto ini?", confirmText: "Hapus", danger: true }))) return;
     await supabase.from("invitation_photos").delete().eq("id", id);
     await supabase.storage.from("photos").remove([path]);
     router.refresh();

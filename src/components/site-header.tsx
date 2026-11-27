@@ -7,6 +7,7 @@ import { SoundToggle } from "./sound-provider";
 
 const NAV = [
   { href: "/#acara", label: "Acara" },
+  { href: "/template", label: "Template" },
   { href: "/#fitur", label: "Fitur" },
   { href: "/#paket", label: "Paket" },
   { href: "/#faq", label: "FAQ" },

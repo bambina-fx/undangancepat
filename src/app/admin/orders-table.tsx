@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { OrderStatusBadge } from "@/components/status-badge";
+import { useDialog } from "@/components/dialog";
 import { ORDER_KIND_LABEL } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 import type { InvitationData, Order } from "@/lib/types";
@@ -23,6 +24,7 @@ const FILTERS = [
 export function OrdersTable({ orders }: { orders: AdminOrder[] }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
+  const dialog = useDialog();
   const [filter, setFilter] = useState("open");
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
@@ -42,7 +44,12 @@ export function OrdersTable({ orders }: { orders: AdminOrder[] }) {
   });
 
   async function confirmOrder(o: AdminOrder) {
-    if (!window.confirm(`Konfirmasi LUNAS untuk ${o.order_no} sebesar ${rupiah(o.amount)}?\nPastikan dana sudah masuk di mutasi rekening.`)) return;
+    const ok = await dialog.confirm({
+      title: "Konfirmasi lunas?",
+      message: `Order ${o.order_no} sebesar ${rupiah(o.amount)}.\nPastikan dana sudah masuk di mutasi rekening. Undangan akan langsung aktif.`,
+      confirmText: "Ya, lunas",
+    });
+    if (!ok) return;
     setBusy(o.id);
     setError("");
     const { error } = await supabase.rpc("confirm_order", { p_order: o.id });
@@ -52,7 +59,13 @@ export function OrdersTable({ orders }: { orders: AdminOrder[] }) {
   }
 
   async function rejectOrder(o: AdminOrder) {
-    const note = window.prompt("Alasan (akan terlihat oleh client):", "Bukti transfer tidak sesuai, mohon kirim ulang.");
+    const note = await dialog.prompt({
+      title: "Tolak / minta kirim ulang",
+      message: "Alasan ini akan terlihat oleh client.",
+      defaultValue: "Bukti transfer tidak sesuai, mohon kirim ulang.",
+      confirmText: "Kirim ke client",
+      danger: true,
+    });
     if (note === null) return;
     setBusy(o.id);
     const { error } = await supabase.rpc("reject_order", { p_order: o.id, p_note: note });

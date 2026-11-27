@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
+import { WhatsAppHelp } from "@/components/whatsapp-help";
 
 export const metadata = { title: "Syarat & Ketentuan" };
 
@@ -19,6 +20,7 @@ export default function SyaratPage() {
           <li>Foto dan data undangan dihapus otomatis 90 hari setelah masa aktif berakhir.</li>
         </ol>
       </main>
+      <WhatsAppHelp />
     </div>
   );
 }

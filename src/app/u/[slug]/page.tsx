@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { InvitationView } from "@/components/invitation/view";
 import { createClient } from "@/lib/supabase/server";
+import { getTemplate } from "@/lib/templates/registry";
 import type { Invitation, Package, Song, Wish } from "@/lib/types";
 import { storageUrl } from "@/lib/utils";
-import { InvitationView } from "./view";
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ to?: string }> };
 
@@ -27,7 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title =
     res.inv.event_type === "wedding"
       ? `Undangan Pernikahan ${n.groom ?? ""} & ${n.bride ?? ""}`
-      : `Undangan ${n.celebrant ?? n.title ?? ""}`;
+      : res.inv.event_type === "birthday"
+        ? `Undangan Ulang Tahun ${n.celebrant ?? ""}`
+        : `Undangan ${n.title ?? ""}`;
   return {
     title,
     description: "Kami mengundang Anda untuk hadir. Buka undangan untuk info lengkap acara.",
@@ -60,30 +63,35 @@ export default async function InvitationPage({ params, searchParams }: Props) {
     );
   }
 
+  const f = inv.packages.features;
   const [song, photos, wishes] = await Promise.all([
     inv.song_id ? supabase.from("songs").select("*").eq("id", inv.song_id).maybeSingle() : Promise.resolve({ data: null }),
     supabase.from("invitation_photos").select("file_path").eq("invitation_id", inv.id).order("sort"),
-    inv.packages.features.wishes
+    f.wishes
       ? supabase
           .from("wishes")
-          .select("id, guest_name, message, created_at, is_hidden")
+          .select("id, invitation_id, guest_name, message, created_at, is_hidden")
           .eq("invitation_id", inv.id)
           .eq("is_hidden", false)
           .order("created_at", { ascending: false })
           .limit(100)
       : Promise.resolve({ data: [] }),
   ]);
+  const songRow = song.data as Song | null;
 
   return (
     <InvitationView
-      invitation={inv}
-      pkg={inv.packages}
-      themeSlug={inv.templates?.slug ?? "klasik"}
-      guestName={to?.slice(0, 80) ?? ""}
-      songUrl={(song.data as Song | null)?.file_path ? storageUrl("songs", (song.data as Song).file_path) : null}
+      template={getTemplate(inv.templates?.slug)}
+      eventType={inv.event_type}
+      data={inv.data}
+      features={{ rsvp: !!f.rsvp, wishes: !!f.wishes, watermark: !!f.watermark }}
+      allowPhotos={inv.packages.max_photos !== 0}
       photos={(photos.data ?? []).map((p) => storageUrl("photos", p.file_path))}
+      songUrl={songRow?.file_path ? storageUrl("songs", songRow.file_path) : null}
+      guestName={to?.slice(0, 80) ?? ""}
       wishes={(wishes.data ?? []) as Wish[]}
-      preview={inv.status === "draft"}
+      invitationId={inv.id}
+      mode={inv.status === "draft" ? "preview" : "live"}
     />
   );
 }

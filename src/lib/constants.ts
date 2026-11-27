@@ -3,9 +3,9 @@ export type PackageCode = "basic" | "standar" | "premium" | "platinum";
 
 export const EVENT_TYPES: { value: EventType; label: string; available: boolean }[] = [
   { value: "wedding", label: "Pernikahan", available: true },
-  { value: "birthday", label: "Ulang Tahun", available: false },
-  { value: "family", label: "Meet Keluarga", available: false },
-  { value: "business", label: "Meet Bisnis", available: false },
+  { value: "birthday", label: "Ulang Tahun", available: true },
+  { value: "family", label: "Meet Keluarga", available: true },
+  { value: "business", label: "Meet Bisnis", available: true },
 ];
 
 export const EVENT_LABEL: Record<EventType, string> = {

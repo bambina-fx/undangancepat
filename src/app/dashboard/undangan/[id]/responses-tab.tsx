@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { useDialog } from "@/components/dialog";
 import { createClient } from "@/lib/supabase/client";
 import { formatDateTimeId } from "@/lib/utils";
 import type { ManagerProps } from "./manager";
@@ -75,6 +76,7 @@ function Stat({ label, value }: { label: string; value: number }) {
 
 export function WishesTab({ wishes, invitation }: ManagerProps) {
   const router = useRouter();
+  const dialog = useDialog();
   const supabase = useMemo(() => createClient(), []);
   const lastSeenKey = `wishes-seen-${invitation.id}`;
   // Ucapan setelah kunjungan terakhir ditandai "Baru"
@@ -88,7 +90,7 @@ export function WishesTab({ wishes, invitation }: ManagerProps) {
     router.refresh();
   }
   async function remove(id: string) {
-    if (!confirm("Ucapan akan dihapus permanen dan tidak bisa dikembalikan. Lanjutkan?")) return;
+    if (!(await dialog.confirm({ title: "Hapus ucapan?", message: "Ucapan akan dihapus permanen dan tidak bisa dikembalikan.", confirmText: "Hapus permanen", danger: true }))) return;
     await supabase.from("wishes").delete().eq("id", id);
     router.refresh();
   }

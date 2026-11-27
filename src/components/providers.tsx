@@ -1,6 +1,7 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
+import { DialogProvider } from "./dialog";
 import { SoundProvider } from "./sound-provider";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -8,7 +9,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     // Animasi otomatis dikurangi untuk pengguna yang mengaktifkan "kurangi gerakan"
     <MotionConfig reducedMotion="user">
       <SoundProvider />
-      {children}
+      <DialogProvider>{children}</DialogProvider>
     </MotionConfig>
   );
 }

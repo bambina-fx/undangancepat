@@ -45,10 +45,39 @@ export type EventItem = {
   maps_url: string;
 };
 
+export type AgendaItem = { time: string; title: string };
+export type Speaker = { name: string; role: string };
+
+/** Isian tambahan sesuai jenis acara (tidak dikunci). */
+export type InvitationExtra = {
+  age?: string; // ulang tahun ke-
+  parents?: string; // nama orang tua (ulang tahun anak)
+  dress_code?: string;
+  agenda?: AgendaItem[]; // rundown / agenda
+  speakers?: Speaker[]; // pembicara (bisnis)
+  contact_name?: string;
+  contact_phone?: string;
+  host_note?: string; // keterangan tuan rumah (keluarga)
+};
+
+export type Align = "left" | "center" | "right";
+
+/** Tata letak & teks manual yang diatur client. */
+export type LayoutConfig = {
+  order?: string[];
+  hidden?: string[];
+  text?: Record<string, { heading?: string; body?: string }>;
+  align?: Record<string, Align>;
+  font?: string; // kunci pasangan huruf, kosong = bawaan template
+  accent?: string; // warna aksen #rrggbb, kosong = bawaan
+};
+
 export type InvitationData = {
   names?: Record<string, string>;
   quote?: string;
   events?: EventItem[];
+  extra?: InvitationExtra;
+  layout?: LayoutConfig;
 };
 
 export type Invitation = {

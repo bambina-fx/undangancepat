@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhatsAppHelp } from "@/components/whatsapp-help";
 import { redirect } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { SoundToggle } from "@/components/sound-provider";
@@ -26,7 +27,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+      <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+      <WhatsAppHelp raised />
     </div>
   );
 }

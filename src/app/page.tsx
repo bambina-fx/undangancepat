@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero";
+import { WhatsAppHelp } from "@/components/whatsapp-help";
 import {
   CtaSection,
   EventsSection,
@@ -31,6 +32,7 @@ export default async function Home() {
       <GallerySection />
       <FaqSection />
       <CtaSection />
+      <WhatsAppHelp />
       <SiteFooter />
     </div>
   );

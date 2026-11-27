@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+import { useDialog } from "@/components/dialog";
 import { SONG_CATEGORIES, TIER_NAME } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 import type { Song } from "@/lib/types";
@@ -29,6 +30,7 @@ function mmss(sec: number | null) {
 export function SongsManager({ songs }: { songs: Song[] }) {
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
+  const dialog = useDialog();
   const [file, setFile] = useState<File | null>(null);
   const [title, setTitle] = useState("");
   const [artist, setArtist] = useState("");
@@ -78,7 +80,7 @@ export function SongsManager({ songs }: { songs: Song[] }) {
   }
 
   async function remove(s: Song) {
-    if (!confirm(`Hapus lagu "${s.title}" secara permanen? Undangan yang memakai lagu ini akan menjadi tanpa musik.`)) return;
+    if (!(await dialog.confirm({ title: `Hapus lagu "${s.title}"?`, message: "Lagu dihapus permanen. Undangan yang memakai lagu ini akan menjadi tanpa musik.", confirmText: "Hapus", danger: true }))) return;
     await supabase.from("songs").delete().eq("id", s.id);
     await supabase.storage.from("songs").remove([s.file_path]);
     router.refresh();

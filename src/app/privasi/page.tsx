@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
+import { WhatsAppHelp } from "@/components/whatsapp-help";
 
 export const metadata = { title: "Kebijakan Privasi" };
 
@@ -17,6 +18,7 @@ export default function PrivasiPage() {
           <p><b>Keamanan:</b> password disimpan dalam bentuk hash dan tidak bisa dilihat siapa pun, termasuk admin.</p>
         </div>
       </main>
+      <WhatsAppHelp />
     </div>
   );
 }

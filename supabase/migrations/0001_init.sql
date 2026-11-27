@@ -430,7 +430,7 @@ $$;
 
 create or replace function public.create_order(p_invitation uuid, p_kind text)
 returns public.orders
-language plpgsql security definer set search_path = public
+language plpgsql security definer set search_path = public, extensions
 as $$
 declare
   v_inv public.invitations;

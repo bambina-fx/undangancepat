@@ -5,6 +5,17 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { friendlyError, randomSuffix } from "@/lib/utils";
 
+const ev = (label: string, start: string, end: string) => ({
+  label, date: "", time_start: start, time_end: end, timezone: "Asia/Jakarta", venue: "", address: "", maps_url: "",
+});
+
+const DEFAULT_EVENTS = {
+  wedding: [ev("Akad Nikah", "08:00", "10:00"), ev("Resepsi", "11:00", "14:00")],
+  birthday: [ev("Pesta Ulang Tahun", "15:00", "18:00")],
+  family: [ev("Acara Keluarga", "10:00", "14:00")],
+  business: [ev("Acara", "09:00", "12:00")],
+};
+
 export type CreateState = { error?: string } | undefined;
 
 const schema = z.object({
@@ -29,12 +40,7 @@ export async function createInvitation(_: CreateState, formData: FormData): Prom
       ...parsed.data,
       owner_id: user.id,
       slug: `undangan-${randomSuffix(6)}`,
-      data: {
-        events: [
-          { label: "Akad Nikah", date: "", time_start: "08:00", time_end: "10:00", timezone: "Asia/Jakarta", venue: "", address: "", maps_url: "" },
-          { label: "Resepsi", date: "", time_start: "11:00", time_end: "14:00", timezone: "Asia/Jakarta", venue: "", address: "", maps_url: "" },
-        ],
-      },
+      data: { events: DEFAULT_EVENTS[parsed.data.event_type] },
     })
     .select("id")
     .single();

@@ -63,7 +63,7 @@ export function Hero({ startPrice }: { startPrice: string }) {
               Buat Undangan Sekarang
               <span aria-hidden>→</span>
             </Link>
-            <Link href="#acara" className="btn-outline px-7 py-3.5 text-base">
+            <Link href="/template" className="btn-outline px-7 py-3.5 text-base">
               Lihat Contoh
             </Link>
           </motion.div>
