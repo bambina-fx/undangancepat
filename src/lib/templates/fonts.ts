@@ -1,30 +1,41 @@
-import { Amiri, Cinzel, Cormorant_Garamond, Fredoka, Great_Vibes, Inter, Montserrat, Playfair_Display } from "next/font/google";
+// Huruf template disimpan di dalam project (paket @fontsource), jadi build
+// tidak perlu mengunduh dari Google Fonts dan tidak bisa gagal karena jaringan.
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/700.css";
+import "@fontsource/great-vibes/400.css";
+import "@fontsource/amiri/400.css";
+import "@fontsource/amiri/700.css";
+import "@fontsource/cinzel/400.css";
+import "@fontsource/cinzel/500.css";
+import "@fontsource/cinzel/600.css";
+import "@fontsource/cinzel/700.css";
+import "@fontsource/montserrat/400.css";
+import "@fontsource/montserrat/500.css";
+import "@fontsource/montserrat/600.css";
+import "@fontsource/montserrat/700.css";
+import "@fontsource/montserrat/800.css";
+import "@fontsource/fredoka/400.css";
+import "@fontsource/fredoka/500.css";
+import "@fontsource/fredoka/600.css";
+import "@fontsource/fredoka/700.css";
 
-// Huruf khusus template undangan. Hanya dimuat di halaman yang menampilkan undangan.
-const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "600", "700"], style: ["normal", "italic"], variable: "--tf-cormorant" });
-const playfair = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--tf-playfair" });
-const greatVibes = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--tf-greatvibes" });
-const amiri = Amiri({ subsets: ["arabic", "latin"], weight: ["400", "700"], variable: "--tf-amiri" });
-const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--tf-cinzel" });
-const montserrat = Montserrat({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"], variable: "--tf-montserrat" });
-const fredoka = Fredoka({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--tf-fredoka" });
-const inter = Inter({ subsets: ["latin"], variable: "--tf-inter" });
-
-export const TEMPLATE_FONT_VARS = [cormorant, playfair, greatVibes, amiri, cinzel, montserrat, fredoka, inter]
-  .map((f) => f.variable)
-  .join(" ");
+// Dipertahankan agar komponen lama tetap jalan (dulu berisi kelas next/font)
+export const TEMPLATE_FONT_VARS = "";
 
 export type FontKey = "cormorant" | "playfair" | "greatvibes" | "amiri" | "cinzel" | "montserrat" | "fredoka" | "inter";
 
 export const FONT_FAMILY: Record<FontKey, string> = {
-  cormorant: "var(--tf-cormorant), Georgia, serif",
-  playfair: "var(--tf-playfair), Georgia, serif",
-  greatvibes: "var(--tf-greatvibes), cursive",
-  amiri: "var(--tf-amiri), serif",
-  cinzel: "var(--tf-cinzel), serif",
-  montserrat: "var(--tf-montserrat), system-ui, sans-serif",
-  fredoka: "var(--tf-fredoka), system-ui, sans-serif",
-  inter: "var(--tf-inter), system-ui, sans-serif",
+  cormorant: "'Cormorant Garamond', Georgia, serif",
+  playfair: "'Playfair Display', Georgia, serif",
+  greatvibes: "'Great Vibes', cursive",
+  amiri: "'Amiri', serif",
+  cinzel: "'Cinzel', serif",
+  montserrat: "'Montserrat', system-ui, sans-serif",
+  fredoka: "'Fredoka', system-ui, sans-serif",
+  inter: "'Inter', system-ui, sans-serif",
 };
 
 /** Pilihan huruf yang bisa dipilih client di editor. */

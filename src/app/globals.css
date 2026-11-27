@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
+/* Huruf disimpan di project (paket @fontsource) */
+:root {
+  --uc-sans: "Inter", system-ui, sans-serif;
+  --uc-serif: "Playfair Display", Georgia, serif;
+}
+
 @theme inline {
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+  --font-sans: var(--uc-sans);
+  --font-serif: var(--uc-serif);
   --color-brand: #9a6b3f;
   --color-brand-dark: #6f4a29;
   --color-brand-light: #e8d5bd;
@@ -18,7 +24,7 @@ html {
 body {
   background: #ffffff;
   color: var(--color-ink);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--uc-sans);
 }
 
 ::selection {
