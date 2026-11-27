@@ -9,10 +9,11 @@ import "@fontsource/playfair-display/500.css";
 import "@fontsource/playfair-display/600.css";
 import "@fontsource/playfair-display/700.css";
 import { Providers } from "@/components/providers";
+import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: "UndanganCepat — Undangan Digital Pernikahan, Ulang Tahun & Acara",
   description:
     "Buat undangan digital elegan dengan nama tamu, RSVP, ucapan, dan musik dalam hitungan menit. Mulai dari Rp15.000.",

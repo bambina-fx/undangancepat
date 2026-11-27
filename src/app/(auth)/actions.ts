@@ -1,9 +1,21 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { siteUrl } from "@/lib/utils";
+
+/** Alamat website yang sedang dibuka (localhost, Vercel, atau domain sendiri). */
+async function currentOrigin() {
+  const h = await headers();
+  const host = h.get("x-forwarded-host") ?? h.get("host");
+  if (host) {
+    const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+    return `${proto}://${host}`;
+  }
+  return siteUrl();
+}
 
 export type FormState = { error?: string; success?: string } | undefined;
 
@@ -42,7 +54,7 @@ export async function signUp(_: FormState, formData: FormData): Promise<FormStat
     email,
     password,
     options: {
-      emailRedirectTo: `${siteUrl()}/auth/callback?next=/dashboard`,
+      emailRedirectTo: `${await currentOrigin()}/auth/callback?next=/dashboard`,
       data: { full_name, whatsapp: normalizeWa(whatsapp) },
     },
   });
@@ -87,7 +99,7 @@ export async function requestPasswordReset(_: FormState, formData: FormData): Pr
 
   const supabase = await createClient();
   await supabase.auth.resetPasswordForEmail(email.data, {
-    redirectTo: `${siteUrl()}/auth/callback?next=/reset-password`,
+    redirectTo: `${await currentOrigin()}/auth/callback?next=/reset-password`,
   });
   // Pesan sama untuk email terdaftar maupun tidak
   return { success: "Jika email terdaftar, link reset password sudah dikirim. Link berlaku 1 jam." };
