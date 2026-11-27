@@ -9,8 +9,10 @@ export function SoundProvider() {
     function onPointerDown(e: PointerEvent) {
       const el = e.target as HTMLElement | null;
       if (!el || el.closest("[data-silent]")) return;
-      const choice = el.closest("label:has(input[type=radio]), label:has(input[type=checkbox]), [data-sound=select]");
-      if (choice) return playSelect();
+      // Tanpa :has() agar aman di iPhone/Safari versi lama
+      const label = el.closest("label");
+      const isChoice = el.closest("[data-sound=select]") || (label && label.querySelector("input[type=radio], input[type=checkbox]"));
+      if (isChoice) return playSelect();
       if (el.closest("button, a, summary, [role=button], [data-sound=click]")) playClick();
     }
     document.addEventListener("pointerdown", onPointerDown);

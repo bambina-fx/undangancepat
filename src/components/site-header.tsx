@@ -24,11 +24,11 @@ export function SiteHeader({ loggedIn = false }: { loggedIn?: boolean }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled ? "border-b border-stone-200/70 bg-white/80 py-2 backdrop-blur-xl" : "bg-transparent py-4"
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,padding,border-color] duration-300 ${
+        scrolled ? "border-b border-stone-200/70 bg-white/90 py-2 backdrop-blur-md" : "bg-transparent py-3 sm:py-4"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4">
         <Logo />
         <nav className="hidden items-center gap-1 text-sm md:flex">
           {NAV.map((n) => (
@@ -38,13 +38,19 @@ export function SiteHeader({ loggedIn = false }: { loggedIn?: boolean }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <SoundToggle className="text-stone-600" />
+          <SoundToggle className="hidden text-stone-600 sm:flex" />
           {loggedIn ? (
-            <Link href="/dashboard" className="btn-primary">Dashboard</Link>
+            <Link href="/dashboard" className="btn-primary px-3 py-2 sm:px-5 sm:py-2.5">
+              Dashboard
+            </Link>
           ) : (
             <>
-              <Link href="/masuk" className="btn-outline hidden sm:inline-flex">Masuk</Link>
-              <Link href="/daftar" className="btn-primary">Daftar</Link>
+              <Link href="/masuk" className="btn-outline px-3 py-2 sm:px-5 sm:py-2.5">
+                Masuk
+              </Link>
+              <Link href="/daftar" className="btn-primary px-3 py-2 sm:px-5 sm:py-2.5">
+                Daftar
+              </Link>
             </>
           )}
         </div>

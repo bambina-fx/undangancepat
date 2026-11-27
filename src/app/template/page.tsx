@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { WhatsAppHelp } from "@/components/whatsapp-help";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { isLoggedIn } from "@/lib/data";
 import { TemplateGallery } from "./gallery";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export default async function TemplatePage({ searchParams }: { searchParams: Pro
   const { kategori } = await searchParams;
   return (
     <div className="min-h-screen">
-      <SiteHeader />
+      <SiteHeader loggedIn={await isLoggedIn()} />
       <section className="grain bg-cream pb-10 pt-32 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-brand">Template</p>
         <h1 className="mx-auto mt-4 max-w-2xl px-4 font-serif text-4xl leading-tight sm:text-6xl">

@@ -9,8 +9,8 @@ import { FONT_FAMILY, FONT_PAIRS, TEMPLATE_FONT_VARS } from "@/lib/templates/fon
 import type { TemplateDef } from "@/lib/templates/registry";
 import { resolveSections, type ResolvedSection } from "@/lib/templates/sections";
 import type { EventItem, InvitationData, Wish } from "@/lib/types";
-import { eventDateTime, formatDateId, formatDateTimeId, friendlyError, tzLabel, waLink } from "@/lib/utils";
-import { CoverDecor, Divider, patternFor } from "./ornaments";
+import { eventDateTime, formatDateId, formatDateTimeId, friendlyError, tzLabel, waLink, uid } from "@/lib/utils";
+import { CoverDecor, Divider, M, patternFor, StillContext } from "./ornaments";
 
 export type ViewMode = "live" | "preview" | "demo" | "editor";
 
@@ -182,11 +182,13 @@ function buttonColors(p: TemplateDef["palette"], lightInk: boolean) {
 }
 
 /** Cover saja, untuk thumbnail template di galeri dan pilihan template. */
-export function CoverPreview({ template, eventType, data, photo }: { template: TemplateDef; eventType: EventType; data: InvitationData; photo?: string }) {
+export function CoverPreview({ template, eventType, data, photo, still = false }: { template: TemplateDef; eventType: EventType; data: InvitationData; photo?: string; still?: boolean }) {
   const ctx = useCtx(template, data.layout, "demo");
   return (
     <div data-silent className={`${TEMPLATE_FONT_VARS} relative h-full w-full overflow-hidden`} style={{ background: template.palette.bg, fontFamily: ctx.body }}>
-      <Cover ctx={ctx} eventType={eventType} data={data} guestName="Bapak/Ibu Tamu" photo={photo} placeholder={false} opened={false} onOpen={() => {}} embedded />
+      <StillContext.Provider value={still}>
+        <Cover ctx={ctx} eventType={eventType} data={data} guestName="Bapak/Ibu Tamu" photo={photo} placeholder={false} opened={false} onOpen={() => {}} embedded />
+      </StillContext.Provider>
     </div>
   );
 }
@@ -260,7 +262,7 @@ function Cover({
     </div>
   );
   const button = (
-    <motion.button
+    <M.button
       onClick={onOpen}
       whileTap={{ scale: 0.95 }}
       animate={{ scale: [1, 1.04, 1] }}
@@ -269,12 +271,12 @@ function Cover({
       style={buttonColors(p, lightInk)}
     >
       ✉ Buka Undangan
-    </motion.button>
+    </M.button>
   );
   const photoBox = (cls: string) =>
     photo ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={photo} alt="" className={`object-cover ${cls}`} />
+      <img src={photo} alt="" decoding="async" className={`object-cover ${cls}`} />
     ) : placeholder ? (
       <div className={`flex items-center justify-center text-xs ${cls}`} style={{ background: p.accent2, color: p.onAccent, opacity: 0.8 }}>
         Foto contoh
@@ -345,11 +347,11 @@ function Cover({
       inner = (
         <div className="relative flex h-full flex-col items-center justify-center px-8 text-center">
           {(photo || placeholder) && (
-            <motion.div animate={{ rotate: [-3, 3, -3] }} transition={{ duration: 4, repeat: Infinity }}>
+            <M.div animate={{ rotate: [-3, 3, -3] }} transition={{ duration: 4, repeat: Infinity }}>
               {photoBox("mb-6 h-44 w-44 rounded-full border-8 border-white shadow-xl")}
-            </motion.div>
+            </M.div>
           )}
-          <motion.p
+          <M.p
             initial={{ scale: 0.6, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ type: "spring", bounce: 0.6 }}
@@ -357,10 +359,10 @@ function Cover({
             style={{ background: p.accent2, color: t.dark ? p.bg : "#ffffff" }}
           >
             {c.eyebrow}
-          </motion.p>
-          <motion.div className="mt-4" animate={{ y: [0, -6, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
+          </M.p>
+          <M.div className="mt-4" animate={{ y: [0, -6, 0] }} transition={{ duration: 2.5, repeat: Infinity }}>
             {title}
-          </motion.div>
+          </M.div>
           {c.sub && <p className="mt-2 font-medium opacity-75">{c.sub}</p>}
           {guest}
           {button}
@@ -797,7 +799,7 @@ function Wishes({ ctx, invitationId, guestName, initial }: { ctx: Ctx; invitatio
       }
     }
     setSending(false);
-    setList([{ ...row, id: crypto.randomUUID(), is_hidden: false, created_at: new Date().toISOString() }, ...list]);
+    setList([{ ...row, id: uid(), is_hidden: false, created_at: new Date().toISOString() }, ...list]);
     setMessage("");
   }
 

@@ -35,3 +35,17 @@ export async function getSetting<T>(key: string, fallback: T): Promise<T> {
   const { data } = await supabase.from("settings").select("value").eq("key", key).maybeSingle();
   return (data?.value as T) ?? fallback;
 }
+
+/** Untuk header publik: tampilkan "Dashboard" bila sudah masuk. */
+export async function isLoggedIn() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return false;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    return !!user;
+  } catch {
+    return false;
+  }
+}

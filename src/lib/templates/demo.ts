@@ -71,7 +71,7 @@ export const DEMO_DATA: Record<EventType, InvitationData> = {
 
 export const DEMO_PHOTOS: Record<EventType, string[]> = {
   wedding: ["/images/wedding-1.webp", "/images/wedding-2.webp", "/images/wedding-1.webp", "/images/wedding-2.webp"],
-  birthday: ["/images/birthday-2.webp", "/images/birthday-1.png", "/images/birthday-2.webp", "/images/birthday-1.png"],
+  birthday: ["/images/birthday-2.webp", "/images/birthday-1.webp", "/images/birthday-2.webp", "/images/birthday-1.webp"],
   family: ["/images/family-1.webp", "/images/family-2.webp", "/images/family-1.webp", "/images/family-2.webp"],
   business: ["/images/business-1.webp", "/images/business-2.webp"],
 };

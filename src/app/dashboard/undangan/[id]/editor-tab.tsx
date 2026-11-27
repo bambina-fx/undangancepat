@@ -314,7 +314,7 @@ export function EditorTab({
 
       {/* PREVIEW LANGSUNG (desktop) */}
       <aside className="hidden lg:block">
-        <div className="sticky top-6">
+        <div className="sticky top-20">
           <p className="mb-2 text-center text-xs font-medium uppercase tracking-widest text-stone-500">Preview langsung</p>
           <div className="mx-auto h-[700px] w-[340px] rounded-[2.6rem] bg-ink p-2.5 shadow-2xl">
             <div className="h-full overflow-hidden rounded-[2.1rem]">{preview}</div>

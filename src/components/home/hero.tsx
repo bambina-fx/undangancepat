@@ -4,7 +4,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import { RevealWords } from "../motion";
+
+/** Kata naik satu per satu memakai CSS: langsung jalan tanpa menunggu JavaScript. */
+function CssWords({ text, delay = 0 }: { text: string; delay?: number }) {
+  const words = text.split(" ");
+  return (
+    <span aria-label={text}>
+      {words.map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom" aria-hidden>
+          <span className="uc-rise inline-block" style={{ animationDelay: `${delay + i * 0.04}s` }}>
+            {w}
+            {i < words.length - 1 ? "\u00a0" : ""}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -24,40 +40,33 @@ export function Hero({ startPrice }: { startPrice: string }) {
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-4 lg:grid-cols-[1.1fr_1fr]">
         <motion.div style={{ y: yText, opacity: fade }}>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white/70 px-3 py-1.5 text-xs font-medium text-brand backdrop-blur"
+          <p
+            className="uc-fade-up inline-flex items-center gap-2 rounded-full border border-brand/20 bg-white/70 px-3 py-1.5 text-xs font-medium text-brand backdrop-blur"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
             Undangan digital, siap dalam 5 menit
-          </motion.p>
+          </p>
 
           <h1 className="mt-6 font-serif text-[2.75rem] leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            <RevealWords text="Undangan yang" delay={0.1} />
+            <CssWords text="Undangan yang" delay={0} />
             <br />
             <span className="italic text-brand">
-              <RevealWords text="berkesan," delay={0.3} />
+              <CssWords text="berkesan," delay={0.12} />
             </span>{" "}
-            <RevealWords text="dibuat dengan cepat." delay={0.45} />
+            <CssWords text="dibuat dengan cepat." delay={0.2} />
           </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
-            className="mt-6 max-w-lg text-lg leading-relaxed text-stone-600"
+          <p
+            style={{ animationDelay: "0.3s" }}
+            className="uc-fade-up mt-6 max-w-lg text-lg leading-relaxed text-stone-600"
           >
             Pernikahan, ulang tahun, kumpul keluarga, hingga acara bisnis. Setiap tamu disapa dengan namanya, lengkap dengan
             musik, RSVP, dan ucapan.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.85, ease: EASE }}
-            className="mt-9 flex flex-wrap items-center gap-3"
+          <div
+            style={{ animationDelay: "0.4s" }}
+            className="uc-fade-up mt-9 flex flex-wrap items-center gap-3"
           >
             <Link href="/daftar" className="btn-primary px-7 py-3.5 text-base">
               Buat Undangan Sekarang
@@ -66,28 +75,29 @@ export function Hero({ startPrice }: { startPrice: string }) {
             <Link href="/template" className="btn-outline px-7 py-3.5 text-base">
               Lihat Contoh
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 1.1 }}
-            className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-500"
+          <ul
+            style={{ animationDelay: "0.5s" }}
+            className="uc-fade-up mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-500"
           >
             <li>✓ Mulai {startPrice}</li>
             <li>✓ Bayar sekali</li>
             <li>✓ Tanpa install aplikasi</li>
-          </motion.ul>
+          </ul>
+          <p style={{ animationDelay: "0.55s" }} className="uc-fade-up mt-4 text-sm text-stone-600">
+            Sudah punya akun?{" "}
+            <Link href="/masuk" className="font-semibold text-brand underline underline-offset-4">
+              Masuk di sini
+            </Link>
+          </p>
         </motion.div>
 
         {/* Kolase foto */}
         <div className="relative mx-auto h-[480px] w-full max-w-[440px] sm:h-[560px]">
           <motion.div
             style={{ y: yMain }}
-            initial={{ opacity: 0, scale: 0.92, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: EASE }}
-            className="absolute inset-x-8 top-0 bottom-10 overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-2xl shadow-brand/30 ring-8 ring-white"
+            className="uc-zoom-in absolute inset-x-8 top-0 bottom-10 overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-2xl shadow-brand/30 ring-8 ring-white"
           >
             <Image src="/images/wedding-2.webp" alt="Pasangan pengantin dengan buket bunga" fill priority sizes="(max-width: 768px) 80vw, 400px" className="object-cover" />
           </motion.div>
@@ -96,7 +106,7 @@ export function Hero({ startPrice }: { startPrice: string }) {
             style={{ y: ySmall }}
             initial={{ opacity: 0, x: 40, rotate: 12 }}
             animate={{ opacity: 1, x: 0, rotate: 6 }}
-            transition={{ duration: 1.1, delay: 0.4, ease: EASE }}
+            transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
             className="absolute -right-2 top-10 h-32 w-28 overflow-hidden rounded-2xl shadow-xl ring-4 ring-white sm:h-40 sm:w-32"
           >
             <Image src="/images/birthday-2.webp" alt="Ulang tahun anak" fill sizes="140px" className="object-cover" />
@@ -106,7 +116,7 @@ export function Hero({ startPrice }: { startPrice: string }) {
             style={{ y: ySmall }}
             initial={{ opacity: 0, x: -40, rotate: -14 }}
             animate={{ opacity: 1, x: 0, rotate: -6 }}
-            transition={{ duration: 1.1, delay: 0.55, ease: EASE }}
+            transition={{ duration: 0.7, delay: 0.3, ease: EASE }}
             className="absolute -left-2 bottom-24 h-28 w-36 overflow-hidden rounded-2xl shadow-xl ring-4 ring-white sm:h-32 sm:w-44"
           >
             <Image src="/images/family-2.webp" alt="Makan bersama keluarga" fill sizes="180px" className="object-cover" />

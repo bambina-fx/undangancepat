@@ -27,8 +27,8 @@ export function LogoMark({ size = 32, className = "" }: { size?: number; classNa
 export function Logo({ href = "/", className = "" }: { href?: string; className?: string }) {
   return (
     <Link href={href} className={`group inline-flex items-center gap-2 ${className}`}>
-      <LogoMark size={34} className="drop-shadow-[0_3px_0_var(--color-brand-dark)] transition group-hover:-rotate-6" />
-      <span className="font-serif text-xl font-semibold tracking-tight">
+      <LogoMark size={32} className="shrink-0 drop-shadow-[0_3px_0_var(--color-brand-dark)] transition group-hover:-rotate-6" />
+      <span className="whitespace-nowrap font-serif text-lg font-semibold tracking-tight sm:text-xl">
         Undangan<span className="italic text-brand">Cepat</span>
       </span>
     </Link>

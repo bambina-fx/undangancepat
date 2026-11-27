@@ -1,12 +1,13 @@
 import { SiteHeader } from "@/components/site-header";
+import { isLoggedIn } from "@/lib/data";
 import { WhatsAppHelp } from "@/components/whatsapp-help";
 
 export const metadata = { title: "Syarat & Ketentuan" };
 
-export default function SyaratPage() {
+export default async function SyaratPage() {
   return (
     <div>
-      <SiteHeader />
+      <SiteHeader loggedIn={await isLoggedIn()} />
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-28">
         <h1 className="font-serif text-3xl">Syarat & Ketentuan</h1>
         <p className="mt-2 text-sm text-stone-500">Draf: sesuaikan sebelum website dipakai untuk berjualan.</p>

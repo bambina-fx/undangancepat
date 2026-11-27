@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useDialog } from "@/components/dialog";
 import { createClient } from "@/lib/supabase/client";
-import { friendlyError, storageUrl } from "@/lib/utils";
+import { friendlyError, storageUrl, uid } from "@/lib/utils";
 import type { ManagerProps } from "./manager";
 
 /** Kecilkan foto di browser (maks 1600px, WebP) agar undangan cepat dibuka. */
@@ -51,7 +51,7 @@ export function PhotosTab({ invitation, pkg, photos }: ManagerProps) {
       if (!file.type.startsWith("image/")) continue;
       try {
         const blob = await compress(file);
-        const path = `${invitation.id}/${crypto.randomUUID()}.webp`;
+        const path = `${invitation.id}/${uid()}.webp`;
         const up = await supabase.storage.from("photos").upload(path, blob, { contentType: "image/webp" });
         if (up.error) throw new Error(up.error.message);
         const { error } = await supabase

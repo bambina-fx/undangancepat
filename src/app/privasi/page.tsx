@@ -1,12 +1,13 @@
 import { SiteHeader } from "@/components/site-header";
+import { isLoggedIn } from "@/lib/data";
 import { WhatsAppHelp } from "@/components/whatsapp-help";
 
 export const metadata = { title: "Kebijakan Privasi" };
 
-export default function PrivasiPage() {
+export default async function PrivasiPage() {
   return (
     <div>
-      <SiteHeader />
+      <SiteHeader loggedIn={await isLoggedIn()} />
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-28">
         <h1 className="font-serif text-3xl">Kebijakan Privasi</h1>
         <p className="mt-2 text-sm text-stone-500">Draf: sesuaikan sebelum website dipakai untuk berjualan (UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi).</p>

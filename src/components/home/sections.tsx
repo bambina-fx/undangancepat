@@ -12,7 +12,7 @@ import { Parallax, Reveal, RevealWords, TiltCard } from "../motion";
 /* ---------- Jenis acara ---------- */
 const EVENTS = [
   { title: "Pernikahan", desc: "Islami, Jawa, modern, mewah, rustic + koleksi elegan", img: "/images/wedding-1.webp", key: "wedding", count: 8 },
-  { title: "Ulang Tahun", desc: "Balon, dino, angkasa, putri, safari, bawah laut", img: "/images/birthday-1.png", key: "birthday", count: 6 },
+  { title: "Ulang Tahun", desc: "Balon, dino, angkasa, putri, safari, bawah laut", img: "/images/birthday-1.webp", key: "birthday", count: 6 },
   { title: "Meet Keluarga", desc: "Hangat, klasik mewah, batik, emas", img: "/images/family-1.webp", key: "family", count: 5 },
   { title: "Meet Bisnis", desc: "Profesional, rapi, dan berkelas", img: "/images/business-1.webp", key: "business", count: 4 },
 ];
@@ -215,7 +215,7 @@ export function StepsSection() {
 /* ---------- Galeri bergerak ---------- */
 const COLS = [
   ["/images/wedding-1.webp", "/images/family-2.webp"],
-  ["/images/birthday-1.png", "/images/wedding-2.webp"],
+  ["/images/birthday-1.webp", "/images/wedding-2.webp"],
   ["/images/family-1.webp", "/images/birthday-2.webp"],
   ["/images/business-2.webp", "/images/business-1.webp"],
 ];

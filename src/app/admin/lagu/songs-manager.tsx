@@ -6,7 +6,7 @@ import { useDialog } from "@/components/dialog";
 import { SONG_CATEGORIES, TIER_NAME } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 import type { Song } from "@/lib/types";
-import { friendlyError, storageUrl } from "@/lib/utils";
+import { friendlyError, storageUrl, uid } from "@/lib/utils";
 
 function readDuration(file: File): Promise<number | null> {
   return new Promise((resolve) => {
@@ -47,7 +47,7 @@ export function SongsManager({ songs }: { songs: Song[] }) {
     setBusy(true);
     setError("");
     const duration = await readDuration(file);
-    const path = `${crypto.randomUUID()}.mp3`;
+    const path = `${uid()}.mp3`;
     const up = await supabase.storage.from("songs").upload(path, file, { contentType: "audio/mpeg" });
     if (up.error) {
       setBusy(false);

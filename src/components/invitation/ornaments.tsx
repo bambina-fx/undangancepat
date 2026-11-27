@@ -1,6 +1,32 @@
 "use client";
 
 import { motion } from "motion/react";
+import { createContext, useContext } from "react";
+
+/** Mode diam: animasi berulang dimatikan (untuk miniatur di galeri). */
+export const StillContext = createContext(false);
+
+type AnyProps = Record<string, unknown>;
+function still<T extends React.ElementType>(Comp: T) {
+  const C = Comp as unknown as React.ComponentType<AnyProps>;
+  const Wrapped = (props: AnyProps) => {
+    const isStill = useContext(StillContext);
+    if (!isStill) return <C {...props} />;
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { animate, transition, initial, whileTap, whileHover, ...rest } = props;
+    return <C {...rest} />;
+  };
+  return Wrapped as unknown as T;
+}
+
+/** Pengganti motion.* yang otomatis diam di dalam StillContext. */
+export const M = {
+  div: still(motion.div),
+  span: still(motion.span),
+  svg: still(motion.svg),
+  p: still(motion.p),
+  button: still(motion.button),
+};
 import type { Ornament, TemplateDef } from "@/lib/templates/registry";
 
 type P = TemplateDef["palette"];
@@ -97,11 +123,11 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
       return (
         <div className="pointer-events-none absolute inset-0">
           {[18, 82].map((x, i) => (
-            <motion.svg key={x} {...float(i * 0.8, 8, 6)} viewBox="0 0 40 140" className="absolute top-0 h-36 w-10" style={{ left: `${x}%`, translateX: "-50%" }} aria-hidden>
+            <M.svg key={x} {...float(i * 0.8, 8, 6)} viewBox="0 0 40 140" className="absolute top-0 h-36 w-10" style={{ left: `${x}%`, translateX: "-50%" }} aria-hidden>
               <line x1="20" y1="0" x2="20" y2="70" stroke={p.accent2} strokeWidth="1" />
               <path d="M20 70 L34 84 L34 112 L20 126 L6 112 L6 84 Z" fill="none" stroke={p.accent2} strokeWidth="1.5" />
               <path d="M20 78 L28 88 L28 108 L20 118 L12 108 L12 88 Z" fill={p.accent2} opacity=".35" />
-            </motion.svg>
+            </M.svg>
           ))}
         </div>
       );
@@ -129,7 +155,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
           <Corner color={c} className="absolute bottom-0 left-0 h-24 w-24" flip="scaleY(-1)" />
           <Corner color={c} className="absolute bottom-0 right-0 h-24 w-24" flip="scale(-1,-1)" />
           {t.ornament === "gold" && (
-            <motion.div
+            <M.div
               className="absolute inset-0"
               animate={{ opacity: [0.15, 0.4, 0.15] }}
               transition={{ duration: 4, repeat: Infinity }}
@@ -172,26 +198,26 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
             { x: "86%", c: "#9b7bff", d: 1.5, s: 0.85 },
             { x: "60%", c: "#6dd47e", d: 2, s: 0.7 },
           ].map((b, i) => (
-            <motion.svg key={i} {...float(b.d, 18, 4 + i)} viewBox="0 0 40 90" className="absolute" style={{ left: b.x, top: `${8 + (i % 3) * 8}%`, width: 46 * b.s, height: 104 * b.s }} aria-hidden>
+            <M.svg key={i} {...float(b.d, 18, 4 + i)} viewBox="0 0 40 90" className="absolute" style={{ left: b.x, top: `${8 + (i % 3) * 8}%`, width: 46 * b.s, height: 104 * b.s }} aria-hidden>
               <ellipse cx="20" cy="22" rx="17" ry="21" fill={b.c} />
               <ellipse cx="13" cy="14" rx="4" ry="6" fill="#fff" opacity=".45" />
               <path d="M17 43 L23 43 L20 47 Z" fill={b.c} />
               <path d="M20 47 C14 60 26 70 20 88" stroke="#9a9a9a" strokeWidth="1" fill="none" />
-            </motion.svg>
+            </M.svg>
           ))}
         </div>
       );
     case "dino":
       return (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.svg {...float(0, 6, 3)} viewBox="0 0 220 140" className="absolute -right-4 bottom-2 h-36 w-56" aria-hidden>
+          <M.svg {...float(0, 6, 3)} viewBox="0 0 220 140" className="absolute -right-4 bottom-2 h-36 w-56" aria-hidden>
             <path d="M20 120 C20 80 60 60 100 70 C120 40 150 20 175 30 C195 38 200 60 185 66 C172 70 160 62 150 70 C160 90 150 120 130 120 L125 100 L110 120 L100 120 L98 100 L70 105 L60 120 Z" fill={p.accent} />
             <circle cx="182" cy="44" r="4" fill="#fff" />
             <circle cx="183" cy="44" r="2" fill="#24401d" />
             {[70, 90, 110, 130].map((x, i) => (
               <path key={x} d={`M${x} ${72 - i * 4} l8 -14 l8 14 z`} fill={p.accent2} />
             ))}
-          </motion.svg>
+          </M.svg>
           {[0, 1, 2, 3].map((i) => (
             <svg key={i} viewBox="0 0 20 20" className="absolute h-5 w-5 opacity-30" style={{ left: `${10 + i * 12}%`, bottom: `${18 + (i % 2) * 6}%`, transform: "rotate(-20deg)" }} aria-hidden>
               <ellipse cx="10" cy="13" rx="5" ry="6" fill={p.accent} />
@@ -206,7 +232,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
       return (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {Array.from({ length: 18 }).map((_, i) => (
-            <motion.span
+            <M.span
               key={i}
               className="absolute rounded-full bg-white"
               style={{ left: `${(i * 37) % 100}%`, top: `${(i * 53) % 100}%`, width: 2 + (i % 3), height: 2 + (i % 3) }}
@@ -214,30 +240,30 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
               transition={{ duration: 2 + (i % 4), repeat: Infinity, delay: i * 0.2 }}
             />
           ))}
-          <motion.svg {...float(0, 10, 7)} viewBox="0 0 120 80" className="absolute -left-6 top-10 h-24 w-36" aria-hidden>
+          <M.svg {...float(0, 10, 7)} viewBox="0 0 120 80" className="absolute -left-6 top-10 h-24 w-36" aria-hidden>
             <circle cx="60" cy="40" r="24" fill={p.accent2} />
             <ellipse cx="60" cy="40" rx="52" ry="11" fill="none" stroke={p.accent} strokeWidth="4" transform="rotate(-15 60 40)" />
-          </motion.svg>
-          <motion.svg animate={{ x: [0, 14, 0], y: [0, -14, 0], rotate: [35, 40, 35] }} transition={{ duration: 4, repeat: Infinity }} viewBox="0 0 40 90" className="absolute bottom-16 right-6 h-24 w-12" aria-hidden>
+          </M.svg>
+          <M.svg animate={{ x: [0, 14, 0], y: [0, -14, 0], rotate: [35, 40, 35] }} transition={{ duration: 4, repeat: Infinity }} viewBox="0 0 40 90" className="absolute bottom-16 right-6 h-24 w-12" aria-hidden>
             <path d="M20 2 C34 18 34 50 30 62 H10 C6 50 6 18 20 2 Z" fill="#f4f6ff" />
             <circle cx="20" cy="30" r="6" fill={p.accent2} stroke={p.bg} strokeWidth="2" />
             <path d="M10 52 L2 70 L10 64 Z M30 52 L38 70 L30 64 Z" fill={p.accent} />
             <path d="M12 64 Q20 90 28 64 Z" fill="#ff8a3d" />
-          </motion.svg>
+          </M.svg>
         </div>
       );
     case "princess":
       return (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.svg {...float(0, 6, 4)} viewBox="0 0 120 80" className="absolute left-1/2 top-8 h-16 w-24 -translate-x-1/2" aria-hidden>
+          <M.svg {...float(0, 6, 4)} viewBox="0 0 120 80" className="absolute left-1/2 top-8 h-16 w-24 -translate-x-1/2" aria-hidden>
             <path d="M10 70 L4 20 L32 44 L60 8 L88 44 L116 20 L110 70 Z" fill={p.accent2} />
             <rect x="10" y="66" width="100" height="10" rx="3" fill={p.accent} />
             {[4, 60, 116].map((x) => (
               <circle key={x} cx={x} cy={x === 60 ? 8 : 20} r="6" fill="#ffd86b" />
             ))}
-          </motion.svg>
+          </M.svg>
           {Array.from({ length: 10 }).map((_, i) => (
-            <motion.svg
+            <M.svg
               key={i}
               viewBox="0 0 20 20"
               className="absolute h-4 w-4"
@@ -247,7 +273,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
               aria-hidden
             >
               <path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8 Z" fill={i % 2 ? p.accent : "#ffd86b"} />
-            </motion.svg>
+            </M.svg>
           ))}
         </div>
       );
@@ -272,7 +298,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
       return (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {Array.from({ length: 12 }).map((_, i) => (
-            <motion.span
+            <M.span
               key={i}
               className="absolute rounded-full border-2 border-white/80 bg-white/20"
               style={{ left: `${(i * 31) % 95}%`, width: 8 + (i % 4) * 6, height: 8 + (i % 4) * 6 }}
@@ -285,7 +311,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
             { c: p.accent2, top: "22%", d: 0, dir: 1 },
             { c: "#ffd166", top: "70%", d: 2, dir: -1 },
           ].map((f, i) => (
-            <motion.svg
+            <M.svg
               key={i}
               viewBox="0 0 60 36"
               className="absolute h-10 w-16"
@@ -298,7 +324,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
               <path d="M6 18 C14 4 38 4 46 18 C38 32 14 32 6 18 Z" fill={f.c} />
               <path d="M44 18 L58 6 L58 30 Z" fill={f.c} />
               <circle cx="16" cy="15" r="2.5" fill="#123a52" />
-            </motion.svg>
+            </M.svg>
           ))}
         </div>
       );
@@ -311,7 +337,7 @@ export function CoverDecor({ t }: { t: TemplateDef }) {
     case "sunset":
       return (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.div
+          <M.div
             className="absolute left-1/2 top-[18%] h-40 w-40 -translate-x-1/2 rounded-full"
             style={{ background: "radial-gradient(circle,#fff3d6,#ffc98b 60%,transparent 70%)" }}
             animate={{ scale: [1, 1.06, 1] }}

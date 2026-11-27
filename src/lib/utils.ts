@@ -80,3 +80,9 @@ export function friendlyError(message: string | undefined) {
 export function waLink(phone: string, text: string) {
   return `https://wa.me/${phone.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
 }
+
+/** ID acak; cadangan untuk browser lama yang belum punya crypto.randomUUID. */
+export function uid() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}

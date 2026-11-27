@@ -17,14 +17,14 @@ export function Reveal({
   from?: "up" | "down" | "left" | "right";
   className?: string;
 }) {
-  const offset = { up: { y: 48 }, down: { y: -48 }, left: { x: -48 }, right: { x: 48 } }[from];
+  const offset = { up: { y: 28 }, down: { y: -28 }, left: { x: -28 }, right: { x: 28 } }[from];
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, ...offset }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
+      transition={{ duration: 0.6, delay, ease: EASE }}
     >
       {children}
     </motion.div>
@@ -49,7 +49,7 @@ export function RevealWords({ text, className = "", delay = 0 }: { text: string;
             className="inline-block"
             variants={{
               hidden: { y: "110%" },
-              show: { y: "0%", transition: { duration: 0.9, delay: delay + i * 0.07, ease: EASE } },
+              show: { y: "0%", transition: { duration: 0.6, delay: delay + i * 0.04, ease: EASE } },
             }}
           >
             {w}
