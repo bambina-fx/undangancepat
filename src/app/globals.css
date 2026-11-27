@@ -4,9 +4,15 @@
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
   --color-brand: #9a6b3f;
-  --color-brand-dark: #7a5230;
+  --color-brand-dark: #6f4a29;
+  --color-brand-light: #e8d5bd;
   --color-cream: #faf6f0;
-  --color-ink: #2b2420;
+  --color-sand: #f3ebe0;
+  --color-ink: #231c17;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -15,24 +21,46 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+::selection {
+  background: var(--color-brand-light);
+}
+
+/* Tombol "3D": punya bayangan tebal di bawah dan turun saat ditekan */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply relative inline-flex select-none items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium transition-[transform,box-shadow,background-color] duration-150 disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white hover:bg-brand-dark;
+  @apply btn bg-brand text-white shadow-[0_4px_0_0_var(--color-brand-dark)] hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_var(--color-brand-dark)] active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--color-brand-dark)];
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white shadow-[0_4px_0_0_#000] hover:-translate-y-0.5 hover:shadow-[0_6px_0_0_#000] active:translate-y-[3px] active:shadow-[0_1px_0_0_#000];
 }
 @utility btn-outline {
-  @apply btn border border-stone-300 bg-white text-ink hover:bg-stone-50;
+  @apply btn border border-stone-300 bg-white text-ink shadow-[0_3px_0_0_#d6d3d1] hover:-translate-y-0.5 hover:shadow-[0_5px_0_0_#d6d3d1] active:translate-y-[2px] active:shadow-[0_1px_0_0_#d6d3d1];
 }
 @utility btn-danger {
-  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  @apply btn border border-red-200 bg-white text-red-700 shadow-[0_3px_0_0_#fecaca] active:translate-y-[2px] active:shadow-[0_1px_0_0_#fecaca];
 }
 @utility input {
-  @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20 disabled:bg-stone-100 disabled:text-stone-500;
+  @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15 disabled:bg-stone-100 disabled:text-stone-500;
 }
 @utility label {
   @apply mb-1 block text-sm font-medium text-stone-700;
 }
 @utility card {
-  @apply rounded-xl border border-stone-200 bg-white p-5;
+  @apply rounded-2xl border border-stone-200 bg-white p-5;
+}
+/* Kartu pilihan (paket/template): sedikit terangkat saat dipilih */
+@utility choice {
+  @apply cursor-pointer rounded-2xl border border-stone-200 bg-white p-5 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:shadow-lg active:scale-[0.98] has-[input:checked]:-translate-y-1 has-[input:checked]:border-brand has-[input:checked]:shadow-[0_10px_30px_-10px_rgba(154,107,63,.5)] has-[input:checked]:ring-2 has-[input:checked]:ring-brand/30 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 has-[input:disabled]:hover:translate-y-0 has-[input:disabled]:hover:shadow-none;
+}
+
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

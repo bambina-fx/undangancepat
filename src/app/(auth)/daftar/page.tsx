@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { signUp } from "../actions";
 import { FormMessage, SubmitButton } from "@/components/form-ui";
-import { GoogleButton } from "../google-button";
 
 export default function DaftarPage() {
   const [state, action] = useActionState(signUp, undefined);
@@ -58,11 +57,6 @@ export default function DaftarPage() {
         <FormMessage state={state} />
         <SubmitButton>Daftar</SubmitButton>
       </form>
-
-      <div className="my-6 flex items-center gap-3 text-xs text-stone-400">
-        <span className="h-px flex-1 bg-stone-200" /> atau <span className="h-px flex-1 bg-stone-200" />
-      </div>
-      <GoogleButton />
 
       <p className="mt-6 text-center text-sm text-stone-600">
         Sudah punya akun? <Link href="/masuk" className="font-medium text-brand">Masuk</Link>

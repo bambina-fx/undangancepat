@@ -6,7 +6,7 @@ export default function SyaratPage() {
   return (
     <div>
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-4 py-12">
+      <main className="mx-auto max-w-3xl px-4 pb-16 pt-28">
         <h1 className="font-serif text-3xl">Syarat & Ketentuan</h1>
         <p className="mt-2 text-sm text-stone-500">Draf: sesuaikan sebelum website dipakai untuk berjualan.</p>
         <ol className="mt-8 list-decimal space-y-4 pl-5 text-stone-700">

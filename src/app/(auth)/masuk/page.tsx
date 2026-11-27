@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useActionState } from "react";
 import { signIn } from "../actions";
 import { FormMessage, SubmitButton } from "@/components/form-ui";
-import { GoogleButton } from "../google-button";
 
 function MasukForm() {
   const params = useSearchParams();
@@ -39,11 +38,6 @@ function MasukForm() {
         <FormMessage state={state} />
         <SubmitButton>Masuk</SubmitButton>
       </form>
-
-      <div className="my-6 flex items-center gap-3 text-xs text-stone-400">
-        <span className="h-px flex-1 bg-stone-200" /> atau <span className="h-px flex-1 bg-stone-200" />
-      </div>
-      <GoogleButton />
 
       <p className="mt-6 text-center text-sm text-stone-600">
         Belum punya akun? <Link href="/daftar" className="font-medium text-brand">Daftar</Link>

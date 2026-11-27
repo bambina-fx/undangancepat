@@ -33,7 +33,7 @@ export function CreateForm({
           {EVENT_TYPES.map((e) => (
             <label
               key={e.value}
-              className={`card cursor-pointer text-center text-sm ${eventType === e.value ? "border-brand ring-2 ring-brand/20" : ""} ${!e.available ? "cursor-not-allowed opacity-50" : ""}`}
+              className={`choice text-center text-sm ${eventType === e.value ? "border-brand ring-2 ring-brand/20" : ""} ${!e.available ? "cursor-not-allowed opacity-50" : ""}`}
             >
               <input
                 type="radio"
@@ -57,7 +57,7 @@ export function CreateForm({
           {packages.map((p) => (
             <label
               key={p.code}
-              className={`card cursor-pointer ${pkg === p.code ? "border-brand ring-2 ring-brand/20" : ""}`}
+              className={`choice ${pkg === p.code ? "border-brand ring-2 ring-brand/20" : ""}`}
             >
               <input
                 type="radio"
@@ -93,7 +93,7 @@ export function CreateForm({
               return (
                 <label
                   key={t.id}
-                  className={`card cursor-pointer ${templateId === t.id ? "border-brand ring-2 ring-brand/20" : ""} ${locked ? "cursor-not-allowed opacity-50" : ""}`}
+                  className={`choice ${templateId === t.id ? "border-brand ring-2 ring-brand/20" : ""} ${locked ? "cursor-not-allowed opacity-50" : ""}`}
                 >
                   <input
                     type="radio"

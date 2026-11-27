@@ -1,11 +1,11 @@
-# UndanganKita — Website Undangan Digital (Fase 1)
+# UndanganCepat — Website Undangan Digital (Fase 1)
 
 Next.js 15 + TypeScript + Tailwind + Supabase. Spesifikasi lengkap ada di dokumen "Spesifikasi Website Undangan Digital".
 
 ## Yang sudah ada di Fase 1
 
 - Landing page dengan paket & harga, FAQ, syarat & privasi
-- Daftar / masuk / lupa password / verifikasi email / login Google (opsional)
+- Daftar / masuk / lupa password / verifikasi email (email + password)
 - Dashboard client: buat undangan (pernikahan), editor, preview, tautan per nama tamu + kirim WA, RSVP (ekspor CSV), kelola ucapan (sembunyikan / hapus)
 - Pemberitahuan & penguncian nama (mempelai + orang tua), revisi berbayar
 - Library lagu dengan preview, aturan lagu per paket dan batas ganti lagu
@@ -22,8 +22,7 @@ Next.js 15 + TypeScript + Tailwind + Supabase. Spesifikasi lengkap ada di dokume
 1. Daftar di https://supabase.com, buat project baru (region Singapore).
 2. Buka **SQL Editor**, paste seluruh isi `supabase/migrations/0001_init.sql`, klik **Run**.
 3. **Authentication → URL Configuration**: isi Site URL `http://localhost:3000` dan tambahkan Redirect URL `http://localhost:3000/auth/callback`. Nanti tambahkan juga alamat Vercel Anda.
-4. (Opsional) **Authentication → Providers → Google** untuk login Google.
-5. (Disarankan) **Authentication → Attack Protection**: aktifkan captcha (Cloudflare Turnstile) dan leaked password protection.
+4. (Disarankan) **Authentication → Attack Protection**: aktifkan captcha (Cloudflare Turnstile) dan leaked password protection.
 
 ### 2. Isi environment
 

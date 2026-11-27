@@ -230,7 +230,7 @@ export function EditorTab({
           <p className="text-sm text-stone-500">Paket masih bisa diganti sebelum pembayaran.</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-4">
             {packages.map((p) => (
-              <label key={p.code} className={`cursor-pointer rounded-lg border p-3 text-sm ${packageCode === p.code ? "border-brand ring-2 ring-brand/20" : "border-stone-200"}`}>
+              <label key={p.code} className={`cursor-pointer rounded-lg border transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] p-3 text-sm ${packageCode === p.code ? "border-brand ring-2 ring-brand/20" : "border-stone-200"}`}>
                 <input type="radio" className="sr-only" checked={packageCode === p.code} onChange={() => setPackageCode(p.code)} />
                 <span className="font-medium">{p.name}</span>
                 <span className="block text-stone-500">{rupiah(p.price)}</span>
@@ -247,7 +247,7 @@ export function EditorTab({
           {templates.map((t) => {
             const locked = t.min_tier > currentPkg.tier;
             return (
-              <label key={t.id} className={`cursor-pointer rounded-lg border p-2 text-sm ${templateId === t.id ? "border-brand ring-2 ring-brand/20" : "border-stone-200"} ${locked ? "cursor-not-allowed opacity-50" : ""}`}>
+              <label key={t.id} className={`cursor-pointer rounded-lg border transition duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] p-2 text-sm ${templateId === t.id ? "border-brand ring-2 ring-brand/20" : "border-stone-200"} ${locked ? "cursor-not-allowed opacity-50" : ""}`}>
                 <input type="radio" className="sr-only" disabled={locked} checked={templateId === t.id} onChange={() => setTemplateId(t.id)} />
                 <div className="h-20 rounded" style={{ background: getTheme(t.slug).thumb }} />
                 <span className="mt-2 block font-medium">{t.name}</span>

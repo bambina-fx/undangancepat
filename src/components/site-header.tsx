@@ -1,34 +1,52 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Logo } from "./logo";
+import { SoundToggle } from "./sound-provider";
+
+const NAV = [
+  { href: "/#acara", label: "Acara" },
+  { href: "/#fitur", label: "Fitur" },
+  { href: "/#paket", label: "Paket" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 export function SiteHeader({ loggedIn = false }: { loggedIn?: boolean }) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-20 border-b border-stone-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-serif text-xl font-semibold text-brand">
-          Undangan<span className="text-ink">Kita</span>
-        </Link>
-        <nav className="flex items-center gap-2 text-sm">
-          <Link href="/#paket" className="hidden px-3 py-2 text-stone-600 hover:text-ink sm:block">
-            Paket
-          </Link>
-          <Link href="/#faq" className="hidden px-3 py-2 text-stone-600 hover:text-ink sm:block">
-            FAQ
-          </Link>
-          {loggedIn ? (
-            <Link href="/dashboard" className="btn-primary">
-              Dashboard
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled ? "border-b border-stone-200/70 bg-white/80 py-2 backdrop-blur-xl" : "bg-transparent py-4"
+      }`}
+    >
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4">
+        <Logo />
+        <nav className="hidden items-center gap-1 text-sm md:flex">
+          {NAV.map((n) => (
+            <Link key={n.href} href={n.href} className="rounded-full px-3 py-2 text-stone-600 transition hover:bg-black/5 hover:text-ink">
+              {n.label}
             </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <SoundToggle className="text-stone-600" />
+          {loggedIn ? (
+            <Link href="/dashboard" className="btn-primary">Dashboard</Link>
           ) : (
             <>
-              <Link href="/masuk" className="btn-outline">
-                Masuk
-              </Link>
-              <Link href="/daftar" className="btn-primary">
-                Daftar
-              </Link>
+              <Link href="/masuk" className="btn-outline hidden sm:inline-flex">Masuk</Link>
+              <Link href="/daftar" className="btn-primary">Daftar</Link>
             </>
           )}
-        </nav>
+        </div>
       </div>
     </header>
   );

@@ -6,7 +6,7 @@ export default function PrivasiPage() {
   return (
     <div>
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-4 py-12">
+      <main className="mx-auto max-w-3xl px-4 pb-16 pt-28">
         <h1 className="font-serif text-3xl">Kebijakan Privasi</h1>
         <p className="mt-2 text-sm text-stone-500">Draf: sesuaikan sebelum website dipakai untuk berjualan (UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi).</p>
         <div className="mt-8 space-y-4 text-stone-700">

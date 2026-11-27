@@ -60,7 +60,7 @@ export function InvitationView({ invitation, pkg, themeSlug, guestName, songUrl,
   }, [opened]);
 
   return (
-    <div style={{ background: t.bg, color: t.text }} className="min-h-screen">
+    <div data-silent style={{ background: t.bg, color: t.text }} className="min-h-screen">
       {songUrl && <audio ref={audio} src={songUrl} loop preload="none" />}
 
       {preview && (
@@ -161,7 +161,7 @@ export function InvitationView({ invitation, pkg, themeSlug, guestName, songUrl,
           <p className="mt-6 font-serif text-2xl">{shortTitle}</p>
           {pkg.features.watermark && (
             <p className="mt-10 text-xs" style={{ color: t.muted }}>
-              Dibuat dengan <Link href="/" className="underline">UndanganKita</Link>
+              Dibuat dengan <Link href="/" className="underline">UndanganCepat</Link>
             </p>
           )}
         </Section>
